@@ -1,0 +1,64 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Both `role` and `schoolId` are set as Firebase Auth custom claims at
+    // account-creation time (lib/services/users.service.ts), so rules can
+    // check the token directly instead of doing a Firestore get() — cheaper,
+    // and isolation between schools is enforced by the token's schoolId
+    // matching the path's {schoolId}, not by a query filter that could be
+    // forgotten somewhere.
+    match /schools/{schoolId} {
+      function isStaffOfSchool() {
+        return request.auth != null
+          && request.auth.token.schoolId == schoolId
+          && request.auth.token.role in ['admin', 'teacher'];
+      }
+
+      function isAdminOfSchool() {
+        return request.auth != null
+          && request.auth.token.schoolId == schoolId
+          && request.auth.token.role == 'admin';
+      }
+
+      allow read: if isStaffOfSchool();
+      // Schools are only ever created server-side by the signup Server
+      // Action via the Admin SDK, which bypasses these rules entirely.
+      allow create, update, delete: if false;
+
+      // Teacher accounts are created server-side via the Admin SDK (bypasses
+      // these rules entirely). This only governs any direct client access.
+      match /users/{uid} {
+        allow read: if isStaffOfSchool();
+        allow write: if isAdminOfSchool();
+      }
+
+      // Students, bicycles, transactions, maintenance and the ID counters
+      // are internal programme data — no public or student-facing access.
+      match /students/{studentId} {
+        allow read, write: if isStaffOfSchool();
+      }
+
+      match /bicycles/{bicycleId} {
+        allow read, write: if isStaffOfSchool();
+      }
+
+      match /transactions/{transactionId} {
+        allow read, write: if isStaffOfSchool();
+      }
+
+      match /maintenance/{maintenanceId} {
+        allow read, write: if isStaffOfSchool();
+      }
+
+      match /counters/{counterId} {
+        allow read, write: if isStaffOfSchool();
+      }
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

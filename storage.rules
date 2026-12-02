@@ -1,0 +1,24 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    // Storage rules can't cheaply read Firestore, so this checks the `role`
+    // and `schoolId` custom claims set on the Firebase Auth user at
+    // account-creation time (lib/services/users.service.ts), mirrored by the
+    // matching schools/{schoolId}/users/{uid} Firestore doc used elsewhere.
+    function isStaffOfSchool(schoolId) {
+      return request.auth != null
+        && request.auth.token.schoolId == schoolId
+        && request.auth.token.role in ['admin', 'teacher'];
+    }
+
+    match /maintenance/{schoolId}/{maintenanceId}/{fileName} {
+      allow read, write: if isStaffOfSchool(schoolId);
+    }
+
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}
