@@ -67,7 +67,7 @@ export function LoginForm() {
           <div className="flex size-12 items-center justify-center rounded-xl bg-primary text-primary-foreground">
             <Bike className="size-6" />
           </div>
-          <CardTitle className="text-xl">Cycle Bank</CardTitle>
+          <CardTitle className="text-xl">CycleLib</CardTitle>
           <CardDescription>Sign in to manage students, bicycles, and the lending programme.</CardDescription>
         </CardHeader>
         <CardContent>

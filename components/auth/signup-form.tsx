@@ -72,7 +72,7 @@ export function SignupForm() {
             <Bike className="size-6" />
           </div>
           <CardTitle className="text-xl">Create your school&apos;s account</CardTitle>
-          <CardDescription>Set up Cycle Bank for your school in under a minute.</CardDescription>
+          <CardDescription>Set up CycleLib for your school in under a minute.</CardDescription>
         </CardHeader>
         <CardContent>
           <Form {...form}>
@@ -136,7 +136,7 @@ export function SignupForm() {
             </form>
           </Form>
           <p className="mt-4 text-center text-sm text-muted-foreground">
-            Already using Cycle Bank?{" "}
+            Already using CycleLib?{" "}
             <a href="/login" className="font-medium text-secondary hover:underline">
               Log in
             </a>

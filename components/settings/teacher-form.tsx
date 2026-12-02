@@ -47,7 +47,7 @@ export function TeacherForm() {
       return;
     }
 
-    toast.success(`${result.teacher.name} can now sign in to Cycle Bank.`);
+    toast.success(`${result.teacher.name} can now sign in to CycleLib.`);
     router.push("/settings/teachers");
   }
 

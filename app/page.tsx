@@ -8,7 +8,7 @@ export default function Home() {
         <Bike className="size-7" />
       </div>
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight text-foreground">Cycle Bank</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-foreground">CycleLib</h1>
         <p className="mt-1 max-w-sm text-sm text-muted-foreground">
           Bicycle-sharing management for village schools — register students and bicycles, issue
           and return via QR scan, and track your programme&apos;s impact.

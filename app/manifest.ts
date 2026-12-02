@@ -2,8 +2,8 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Cycle Bank",
-    short_name: "Cycle Bank",
+    name: "CycleLib",
+    short_name: "CycleLib",
     description: "Community bicycle-sharing management for village schools",
     start_url: "/dashboard",
     display: "standalone",

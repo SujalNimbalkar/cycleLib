@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Cycle Bank",
+  title: "CycleLib",
   description: "Community bicycle-sharing management for village schools",
   icons: {
     icon: "/icons/icon.svg",

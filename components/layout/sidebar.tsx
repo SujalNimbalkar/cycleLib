@@ -10,7 +10,7 @@ export function Sidebar({ user }: { user: AppUser }) {
         <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground">
           <Bike className="size-5" />
         </div>
-        <span className="hidden lg:inline text-lg font-semibold">Cycle Bank</span>
+        <span className="hidden lg:inline text-lg font-semibold">CycleLib</span>
       </div>
 
       <div className="flex-1 overflow-y-auto px-2 lg:px-3">

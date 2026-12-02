@@ -30,7 +30,7 @@ export default async function DashboardPage() {
 
   return (
     <div>
-      <PageHeader title="Dashboard" description="Live overview of the Cycle Bank programme." />
+      <PageHeader title="Dashboard" description="Live overview of the CycleLib programme." />
 
       <div className="mb-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <StatCard icon={Users} label="Registered students" value={stats.totalStudents} />

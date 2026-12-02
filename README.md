@@ -1,4 +1,4 @@
-# Cycle Bank
+# CycleLib
 
 Community bicycle-sharing management for village schools. Teachers register
 students and bicycles, issue/return bicycles by scanning printed QR codes,

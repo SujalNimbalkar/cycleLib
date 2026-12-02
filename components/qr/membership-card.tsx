@@ -8,7 +8,7 @@ export function MembershipCard({ student }: { student: Student }) {
       <div className="flex-1 space-y-1.5">
         <div className="flex items-center gap-1.5 text-[#174B3B]">
           <Bike className="size-4" />
-          <span className="text-xs font-bold uppercase tracking-wide">Cycle Bank</span>
+          <span className="text-xs font-bold uppercase tracking-wide">CycleLib</span>
         </div>
         <p className="text-base font-semibold leading-tight">{student.name}</p>
         <p className="text-xs text-gray-500">{student.studentId}</p>

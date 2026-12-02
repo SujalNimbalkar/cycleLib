@@ -23,7 +23,7 @@ export function Topbar({ user }: { user: AppUser }) {
         <div className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
           <Bike className="size-4" />
         </div>
-        <span className="font-semibold">Cycle Bank</span>
+        <span className="font-semibold">CycleLib</span>
       </div>
 
       <Sheet open={open} onOpenChange={setOpen}>
@@ -33,7 +33,7 @@ export function Topbar({ user }: { user: AppUser }) {
         </SheetTrigger>
         <SheetContent side="left" className="flex flex-col bg-sidebar text-sidebar-foreground border-sidebar-border">
           <SheetHeader>
-            <SheetTitle className="text-sidebar-foreground">Cycle Bank</SheetTitle>
+            <SheetTitle className="text-sidebar-foreground">CycleLib</SheetTitle>
             <p className="text-xs text-sidebar-foreground/60">
               {user.name} &middot; <span className="capitalize">{user.role}</span>
             </p>

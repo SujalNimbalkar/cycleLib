@@ -21,7 +21,7 @@ export default async function TeachersPage() {
     <div>
       <PageHeader
         title="Teachers & administrators"
-        description="Everyone listed here can log in and operate Cycle Bank."
+        description="Everyone listed here can log in and operate CycleLib."
         actions={
           currentUser.role === "admin" ? (
             <LinkButton href="/settings/teachers/new">

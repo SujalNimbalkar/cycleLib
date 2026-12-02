@@ -15,7 +15,7 @@ export async function POST(request: Request) {
 
     if (!schoolId) {
       return NextResponse.json(
-        { error: "This account isn't registered as a Cycle Bank teacher." },
+        { error: "This account isn't registered as a CycleLib teacher." },
         { status: 403 }
       );
     }
@@ -29,7 +29,7 @@ export async function POST(request: Request) {
 
     if (!userDoc.exists) {
       return NextResponse.json(
-        { error: "This account isn't registered as a Cycle Bank teacher." },
+        { error: "This account isn't registered as a CycleLib teacher." },
         { status: 403 }
       );
     }

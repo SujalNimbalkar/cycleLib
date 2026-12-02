@@ -6,7 +6,7 @@ import { Card, CardContent } from "@/components/ui/card";
 export default function SettingsPage() {
   return (
     <div>
-      <PageHeader title="Settings" description="Manage who can access Cycle Bank." />
+      <PageHeader title="Settings" description="Manage who can access CycleLib." />
 
       <Link href="/settings/teachers">
         <Card className="transition-colors hover:border-secondary">
@@ -16,7 +16,7 @@ export default function SettingsPage() {
             </div>
             <div className="flex-1">
               <p className="font-medium text-foreground">Teachers &amp; administrators</p>
-              <p className="text-sm text-muted-foreground">Add or review teacher accounts that can operate Cycle Bank.</p>
+              <p className="text-sm text-muted-foreground">Add or review teacher accounts that can operate CycleLib.</p>
             </div>
             <ChevronRight className="size-5 text-muted-foreground" />
           </CardContent>
